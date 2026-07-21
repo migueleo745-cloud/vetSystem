@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - VetSystem{% endblock %}
+{% block content %}
+<h2 style="margin-bottom: 30px; color: #333;">Dashboard - Sistema de Gestión Veterinaria</h2>
+<div class="stats">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_duenos }}</div>
+        <div class="stat-label">Dueños Registrados</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_mascotas }}</div>
+        <div class="stat-label">Mascotas</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ citas_pendientes }}</div>
+        <div class="stat-label">Citas Pendientes</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ tratamientos_activos }}</div>
+        <div class="stat-label">Tratamientos Activos</div>
+    </div>
+</div>
+
+<div class="dashboard">
+    <div class="card"><div class="card-icon">👥</div><h3>Gestión de Dueños</h3><p>Administra la información de los propietarios.</p><a href="/duenos" class="btn">Gestionar Dueños</a></div>
+    <div class="card"><div class="card-icon">🐕</div><h3>Gestión de Mascotas</h3><p>Registra todas las mascotas.</p><a href="/mascotas" class="btn">Gestionar Mascotas</a></div>
+    <div class="card"><div class="card-icon">📅</div><h3>Citas Médicas</h3><p>Programa y gestiona las citas.</p><a href="/citas" class="btn">Gestionar Citas</a></div>
+    <div class="card"><div class="card-icon">💊</div><h3>Tratamientos</h3><p>Registra medicamentos y seguimiento.</p><a href="/tratamientos" class="btn">Gestionar Tratamientos</a></div>
+</div>
+{% endblock %}

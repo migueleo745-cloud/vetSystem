@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}VetSystem{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🐾</div>
+                <h1>VetSystem</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/" class="{% if section == 'dashboard' %}active{% endif %}">Dashboard</a></li>
+                    <li><a href="/duenos" class="{% if section == 'duenos' %}active{% endif %}">Dueños</a></li>
+                    <li><a href="/mascotas" class="{% if section == 'mascotas' %}active{% endif %}">Mascotas</a></li>
+                    <li><a href="/citas" class="{% if section == 'citas' %}active{% endif %}">Citas</a></li>
+                    <li><a href="/tratamientos" class="{% if section == 'tratamientos' %}active{% endif %}">Tratamientos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-content">
+        {% block content %}{% endblock %}
+    </div>
+</div>
+</body>
+</html>

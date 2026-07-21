@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Gestión de Dueños{% endblock %}
+{% block content %}
+<h2 style="margin-bottom: 30px; color: #333;">Gestión de Dueños</h2>
+
+<!-- Formulario para agregar o editar dueño -->
+<form method="POST" action="{{ url_for('duenos') }}">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre" name="nombre" required>
+        </div>
+        <div class="form-group">
+            <label for="apellido">Apellido *</label>
+            <input type="text" id="apellido" name="apellido" required>
+        </div>
+        <div class="form-group">
+            <label for="telefono">Teléfono</label>
+            <input type="text" id="telefono" name="telefono">
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email">
+        </div>
+        <div class="form-group">
+            <label for="direccion">Dirección</label>
+            <input type="text" id="direccion" name="direccion">
+        </div>
+    </div>
+    <button type="submit" class="btn">Agregar Dueño</button>
+</form>
+
+<!-- Tabla con lista de dueños -->
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+            <th>Dirección</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for dueno in duenos %}
+        <tr>
+            <td>{{ dueno.id_dueno }}</td>
+            <td>{{ dueno.nombre }}</td>
+            <td>{{ dueno.apellido }}</td>
+            <td>{{ dueno.telefono }}</td>
+            <td>{{ dueno.email }}</td>
+            <td>{{ dueno.direccion }}</td>
+            <td class="action-buttons">
+                <a href="{{ url_for('editar_dueno', id=dueno.id_dueno) }}" class="btn btn-small">Editar</a>
+                <form action="{{ url_for('eliminar_dueno', id=dueno.id_dueno) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-small btn-secondary" onclick="return confirm('¿Seguro que deseas eliminar este dueño?')">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

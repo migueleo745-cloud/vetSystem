@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}Mascotas{% endblock %}
+
+{% block content %}
+<h2 style="margin-bottom: 30px; color: #a30b0b;">Gestión de Mascotas</h2>
+
+<form method="POST" id="form-mascotas">
+    <div class="form-grid">
+        <!-- Campos del formulario -->
+        <div class="form-group">
+            <label for="nombre">Nombre de la Mascota *</label>
+            <input type="text" id="nombre" name="nombre" required>
+        </div>
+        <div class="form-group">
+            <label for="especie">Especie *</label>
+            <select id="especie" name="especie" required>
+                <option value="">Seleccionar especie</option>
+                <option value="Perro">Perro</option>
+                <option value="Gato">Gato</option>
+                <option value="Ave">Ave</option>
+                <option value="Conejo">Conejo</option>
+                <option value="Hamster">Hamster</option>
+                <option value="Otro">Otro</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="raza">Raza</label>
+            <input type="text" id="raza" name="raza">
+        </div>
+        <div class="form-group">
+            <label for="edad">Edad (años)</label>
+            <input type="number" id="edad" name="edad" min="0" max="30">
+        </div>
+        <div class="form-group">
+            <label for="peso">Peso (kg)</label>
+            <input type="number" id="peso" name="peso" step="0.1" min="0">
+        </div>
+        <div class="form-group">
+            <label for="id_dueno">Dueño *</label>
+            <select id="id_dueno" name="id_dueno" required>
+                <option value="">Seleccionar dueño</option>
+                {% for dueno in duenos %}
+                <option value="{{ dueno.id_dueno }}">{{ dueno.nombre }} {{ dueno.apellido }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <button type="submit" class="btn">Registrar Mascota</button>
+</form>
+
+<!-- Tabla de mascotas -->
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Especie</th>
+            <th>Raza</th>
+            <th>Edad</th>
+            <th>Peso</th>
+            <th>Dueño</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for mascota in mascotas %}
+        <tr>
+            <td>{{ mascota.id_mascota }}</td>
+            <td>{{ mascota.nombre }}</td>
+            <td>{{ mascota.especie }}</td>
+            <td>{{ mascota.raza }}</td>
+            <td>{{ mascota.edad }}</td>
+            <td>{{ mascota.peso }}</td>
+            <td>{{ mascota.dueno_nombre }}</td>
+            <td>
+                <a href="{{ url_for('editar_mascota', id=mascota.id_mascota) }}" class="btn btn-edit">Editar</a>
+                <form action="{{ url_for('eliminar_mascota', id=mascota.id_mascota) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-delete" onclick="return confirm('¿Estás seguro de eliminar esta mascota?')">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

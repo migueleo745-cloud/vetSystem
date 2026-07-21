@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Editar Mascota{% endblock %}
+
+{% block content %}
+<h2 style="margin-bottom: 30px; color: #a30b0b;">Editar Mascota</h2>
+
+<form method="POST">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="nombre">Nombre de la Mascota *</label>
+            <input type="text" id="nombre" name="nombre" value="{{ mascota.nombre }}" required>
+        </div>
+        <div class="form-group">
+            <label for="especie">Especie *</label>
+            <select id="especie" name="especie" required>
+                <option value="">Seleccionar especie</option>
+                {% for especie in ['Perro', 'Gato', 'Ave', 'Conejo', 'Hamster', 'Otro'] %}
+                <option value="{{ especie }}" {% if mascota.especie == especie %}selected{% endif %}>{{ especie }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="raza">Raza</label>
+            <input type="text" id="raza" name="raza" value="{{ mascota.raza }}">
+        </div>
+        <div class="form-group">
+            <label for="edad">Edad (años)</label>
+            <input type="number" id="edad" name="edad" min="0" max="30" value="{{ mascota.edad }}">
+        </div>
+        <div class="form-group">
+            <label for="peso">Peso (kg)</label>
+            <input type="number" id="peso" name="peso" step="0.1" min="0" value="{{ mascota.peso }}">
+        </div>
+        <div class="form-group">
+            <label for="id_dueno">Dueño *</label>
+            <select id="id_dueno" name="id_dueno" required>
+                <option value="">Seleccionar dueño</option>
+                {% for dueno in duenos %}
+                <option value="{{ dueno.id_dueno }}" {% if dueno.id_dueno == mascota.id_dueno %}selected{% endif %}>
+                    {{ dueno.nombre }} {{ dueno.apellido }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <button type="submit" class="btn">Actualizar Mascota</button>
+    <a href="{{ url_for('mascotas') }}" class="btn btn-cancel">Cancelar</a>
+</form>
+{% endblock %}

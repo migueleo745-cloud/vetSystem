@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Tratamientos{% endblock %}
+
+{% block content %}
+<h2 style="margin-bottom: 30px; color: #333;">Gestión de Tratamientos</h2>
+
+<!-- Mensajes flash -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul class="flashes">
+      {% for category, message in messages %}
+        <li class="flash {{ category }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+<!-- Formulario para registrar tratamiento -->
+<form method="POST" id="form-tratamientos">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="id_cita">Cita Asociada *</label>
+            <select id="id_cita" name="id_cita" required>
+                <option value="">Seleccionar cita</option>
+                {% for cita in citas %}
+                <option value="{{ cita.id_cita }}">{{ cita.info }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="costo">Costo ($)</label>
+            <input type="number" id="costo" name="costo" step="0.01" min="0" placeholder="0.00">
+        </div>
+        <div class="form-group">
+            <label for="dosis">Dosis</label>
+            <input type="text" id="dosis" name="dosis" placeholder="Ej: 1 pastilla cada 8 horas">
+        </div>
+        <div class="form-group">
+            <label for="duracion">Duración</label>
+            <input type="text" id="duracion" name="duracion" placeholder="Ej: 7 días, 2 semanas">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="descripcion">Descripción del Tratamiento *</label>
+        <textarea id="descripcion" name="descripcion" required placeholder="Describe el tratamiento realizado"></textarea>
+    </div>
+    <div class="form-group">
+        <label for="medicamentos">Medicamentos</label>
+        <textarea id="medicamentos" name="medicamentos" placeholder="Lista de medicamentos utilizados"></textarea>
+    </div>
+    <button type="submit" class="btn">Registrar Tratamiento</button>
+</form>
+
+<!-- Tabla con tratamientos -->
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Cita</th>
+            <th>Descripción</th>
+            <th>Medicamentos</th>
+            <th>Costo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for tratamiento in tratamientos %}
+        <tr>
+            <td>{{ tratamiento.id_tratamiento }}</td>
+            <td>{{ tratamiento.cita_info }}</td>
+            <td>{{ tratamiento.descripcion }}</td>
+            <td>{{ tratamiento.medicamentos }}</td>
+            <td>{{ tratamiento.costo }}</td>
+            <td>
+                <a href="{{ url_for('editar_tratamiento', id=tratamiento.id_tratamiento) }}" class="btn btn-edit">Editar</a>
+                <form action="{{ url_for('eliminar_tratamiento', id=tratamiento.id_tratamiento) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-delete" onclick="return confirm('¿Estás seguro de eliminar este tratamiento?')">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Editar Tratamiento{% endblock %}
+
+{% block content %}
+<h2 style="margin-bottom: 30px; color: #333;">Editar Tratamiento</h2>
+
+<form method="POST">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="id_cita">Cita Asociada *</label>
+            <select id="id_cita" name="id_cita" required>
+                <option value="">Seleccionar cita</option>
+                {% for cita in citas %}
+                <option value="{{ cita.id_cita }}" {% if cita.id_cita == tratamiento.id_cita %}selected{% endif %}>
+                    {{ cita.info }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="costo">Costo ($)</label>
+            <input type="number" id="costo" name="costo" step="0.01" min="0" value="{{ tratamiento.costo }}">
+        </div>
+        <div class="form-group">
+            <label for="dosis">Dosis</label>
+            <input type="text" id="dosis" name="dosis" value="{{ tratamiento.dosis }}">
+        </div>
+        <div class="form-group">
+            <label for="duracion">Duración</label>
+            <input type="text" id="duracion" name="duracion" value="{{ tratamiento.duracion }}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="descripcion">Descripción del Tratamiento *</label>
+        <textarea id="descripcion" name="descripcion" required>{{ tratamiento.descripcion }}</textarea>
+    </div>
+    <div class="form-group">
+        <label for="medicamentos">Medicamentos</label>
+        <textarea id="medicamentos" name="medicamentos">{{ tratamiento.medicamentos }}</textarea>
+    </div>
+    <button type="submit" class="btn">Guardar Cambios</button>
+    <a href="{{ url_for('tratamientos') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

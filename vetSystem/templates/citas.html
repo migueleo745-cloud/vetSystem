@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}Citas{% endblock %}
+
+{% block content %}
+<h2 style="margin-bottom: 30px; color: #333;">Gestión de Citas</h2>
+
+<form method="POST" id="form-citas">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="fecha">Fecha *</label>
+            <input type="date" id="fecha" name="fecha" required>
+        </div>
+        <div class="form-group">
+            <label for="hora">Hora *</label>
+            <input type="time" id="hora" name="hora" required>
+        </div>
+        <div class="form-group">
+            <label for="id_mascota">Mascota *</label>
+            <select id="id_mascota" name="id_mascota" required>
+                <option value="">Seleccionar mascota</option>
+                {% for mascota in mascotas %}
+                <option value="{{ mascota.id_mascota }}">{{ mascota.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="estado">Estado</label>
+            <select id="estado" name="estado">
+                <option value="pendiente">Pendiente</option>
+                <option value="completada">Completada</option>
+                <option value="cancelada">Cancelada</option>
+            </select>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="motivo">Motivo de la Consulta *</label>
+        <textarea id="motivo" name="motivo" required placeholder="Describe el motivo de la consulta"></textarea>
+    </div>
+    <div class="form-group">
+        <label for="observaciones">Observaciones</label>
+        <textarea id="observaciones" name="observaciones" placeholder="Observaciones adicionales"></textarea>
+    </div>
+    <button type="submit" class="btn">Agendar Cita</button>
+</form>
+
+<hr>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Mascota</th>
+            <th>Motivo</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cita in citas %}
+        <tr>
+            <td>{{ cita.id_cita }}</td>
+            <td>{{ cita.fecha }}</td>
+            <td>{{ cita.hora }}</td>
+            <td>{{ cita.nombre_mascota }}</td>
+            <td>{{ cita.motivo }}</td>
+            <td>{{ cita.estado }}</td>
+            <td class="action-buttons">
+                <a href="{{ url_for('editar_cita', id=cita.id_cita) }}" class="btn btn-small">Editar</a>
+                <form action="{{ url_for('eliminar_cita', id=cita.id_cita) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-small btn-secondary" onclick="return confirm('¿Deseas eliminar esta cita?')">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
